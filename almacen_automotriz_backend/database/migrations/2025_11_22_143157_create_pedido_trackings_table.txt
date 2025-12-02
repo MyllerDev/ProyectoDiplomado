@@ -1,0 +1,34 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('pedido_trackings', function (Blueprint $table) {
+
+            $table->id(); // BIGINT UNSIGNED
+
+            // DEBE SER INT UNSIGNED porque pedidos.id ES INT UNSIGNED
+            $table->unsignedInteger('pedido_id');
+
+            $table->string('estado');
+            $table->string('descripcion')->nullable();
+
+            $table->timestamp('creado_en')->useCurrent();
+
+            $table->foreign('pedido_id')
+                ->references('id')
+                ->on('pedidos')
+                ->onDelete('cascade');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('pedido_trackings');
+    }
+};
